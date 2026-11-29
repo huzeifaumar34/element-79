@@ -1,0 +1,18 @@
+# Godot
+.godot/
+.mono/
+*.translation
+
+# Build
+build/
+*.apk
+*.aab
+
+# Chaves (nunca commitar)
+*.keystore
+*.jks
+
+# Sistema / editores
+.DS_Store
+.vscode/
+.idea/
