@@ -11,7 +11,7 @@ Jogo narrativo de decisões para Android, desenvolvido com Godot 4.3 e GDScript.
 - Interface em retrato (1080 × 1920), com identidade visual preta e dourada.
 - Escolha do codinome do protagonista.
 - História carregada de JSON, separada da lógica da interface.
-- Decisões que alteram lealdade, calor, violência, saque e relações.
+- Decisões que alteram lealdade, calor e relações; as restantes variáveis já estão preparadas para os próximos atos.
 - Flags narrativas para registar escolhas importantes.
 - Salvamento e continuação em armazenamento privado do aplicativo.
 - Estrutura inicial para resolver e desbloquear os sete finais.
