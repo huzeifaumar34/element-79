@@ -48,6 +48,9 @@ jobs:
         run: |
           godot --headless --editor --path . --quit
 
+      - name: Validate story data
+        run: python3 tests/validate_story.py
+
       - name: Configure Godot editor settings
         run: |
           mkdir -p "$HOME/.config/godot"
