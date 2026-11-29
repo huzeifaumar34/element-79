@@ -24,11 +24,13 @@ func _ready() -> void:
 
 
 func reset_state() -> void:
+    # Os finais descobertos pertencem ao perfil e nao se perdem ao iniciar outra partida.
+    var discovered_endings := unlocked_endings.duplicate(true)
     values = DEFAULT_VALUES.duplicate(true)
     flags = {}
     protagonist_name = "Neonio"
     current_scene_id = ""
-    unlocked_endings = []
+    unlocked_endings = discovered_endings
     state_changed.emit()
 
 
