@@ -34,20 +34,24 @@ jobs:
 
       - name: Install Godot and export templates
         run: |
-          BASE="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable"
-          wget -q "$BASE/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
-          wget -q "$BASE/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
-          unzip -q "Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
-          sudo mv "Godot_v${GODOT_VERSION}-stable_linux.x86_64" /usr/local/bin/godot
-          mkdir -p "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
-          unzip -q "Godot_v${GODOT_VERSION}-stable_export_templates.tpz" -d templates_tmp
-          mv templates_tmp/templates/* "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable/"
+          BASE="https://github.com/godotengine/godot/releases/download/4.3-stable"
+          wget -q "$BASE/Godot_v4.3-stable_linux.x86_64.zip"
+          wget -q "$BASE/Godot_v4.3-stable_export_templates.tpz"
+          unzip -q "Godot_v4.3-stable_linux.x86_64.zip"
+          sudo mv "Godot_v4.3-stable_linux.x86_64" /usr/local/bin/godot
+          mkdir -p "$HOME/.local/share/godot/export_templates/4.3.stable"
+          unzip -q "Godot_v4.3-stable_export_templates.tpz" -d templates_tmp
+          mv templates_tmp/templates/* "$HOME/.local/share/godot/export_templates/4.3.stable/"
           rm -rf templates_tmp *.zip *.tpz
+
+      - name: Validate and import project
+        run: |
+          godot --headless --editor --path . --quit
 
       - name: Configure Godot editor settings
         run: |
           mkdir -p "$HOME/.config/godot"
-          cat > "$HOME/.config/godot/editor_settings-${GODOT_VERSION}.tres" <<EOF
+          cat > "$HOME/.config/godot/editor_settings-4.3.tres" <<EOF
           [gd_resource type="EditorSettings" format=3]
 
           [resource]
@@ -62,11 +66,6 @@ jobs:
             -keystore "$GITHUB_WORKSPACE/debug.keystore" \
             -dname "CN=Android Debug,O=Android,C=US" -deststoretype pkcs12
 
-      - name: Import project
-        run: |
-          godot --headless --import || true
-          godot --headless --import || true
-
       - name: Export APK
         env:
           GODOT_ANDROID_KEYSTORE_DEBUG_PATH: ${{ github.workspace }}/debug.keystore
@@ -74,7 +73,7 @@ jobs:
           GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
         run: |
           mkdir -p build
-          godot --headless --verbose --export-debug "Android" build/Element79.apk
+          godot --headless --verbose --path . --export-debug "Android" build/Element79.apk
           ls -l build
 
       - name: Upload artifact

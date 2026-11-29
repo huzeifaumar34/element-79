@@ -1,0 +1,106 @@
+{
+  "title": "ATO I — O PRIMEIRO PACTO",
+  "start": "opening",
+  "scenes": {
+    "opening": {
+      "speaker": "NARRADOR",
+      "title": "Uma cidade, um segredo",
+      "text": "A chuva de Valmora transformava as luzes da cidade em riscos dourados. Sobre a mesa havia um único arquivo: ELEMENT 79.\n\nDurante anos, alguém desviou parte das reservas do Banco Central e escondeu os rastros numa rede de empresas. Agora, uma voz desconhecida dizia ter provas — e queria que eu reunisse uma equipa.\n\nO rádio chiou.\n\n“Antes de qualquer coisa, preciso saber se está disposto a ouvir.”",
+      "choices": [
+        {
+          "label": "Ouvir a proposta até ao fim",
+          "next": "motive",
+          "effects": { "lealdade": 2 },
+          "flags": { "ouviu_radio": true }
+        },
+        {
+          "label": "Perguntar quem colocou o arquivo na mesa",
+          "next": "motive",
+          "effects": { "calor": 1 },
+          "flags": { "questionou_radio": true }
+        }
+      ]
+    },
+    "motive": {
+      "speaker": "RÁDIO",
+      "title": "O que nos move",
+      "text": "“O documento é apenas o começo”, disse a voz. “O que fizer com a verdade será escolha sua.”\n\nOlhei para as páginas. Havia nomes, números e pessoas que nunca tinham sido ouvidas. Percebi que a equipa precisava de um motivo — e que motivos diferentes podiam destruir uma aliança.",
+      "choices": [
+        {
+          "label": "Expor a fraude, mesmo que isso custe o plano",
+          "next": "cesio",
+          "effects": { "lealdade": 2, "confianca_brandt": 5 },
+          "flags": { "motivo_verdade": true }
+        },
+        {
+          "label": "Garantir que ninguém da equipa seja descartado",
+          "next": "cesio",
+          "effects": { "lealdade": 5 },
+          "flags": { "motivo_equipa": true }
+        },
+        {
+          "label": "Adiar a decisão até ouvir todos",
+          "next": "cesio",
+          "effects": { "lealdade": 1 },
+          "flags": { "motivo_cautela": true }
+        }
+      ]
+    },
+    "cesio": {
+      "speaker": "CÉSIO",
+      "title": "Uma cadeira vazia",
+      "text": "Césio chegou sem pedir licença. Elegante, calmo demais e com um sorriso que parecia conhecer o final da conversa.\n\n“Não vim pedir confiança”, disse. “Vim oferecer a minha versão do que aconteceu no banco.”\n\nSilício observava em silêncio. Eu precisava decidir como aquela equipa começaria a trabalhar junta.",
+      "choices": [
+        {
+          "label": "Recebê-lo como aliado, com limites claros",
+          "next": "postura",
+          "effects": { "controle_cesio": 10, "lealdade": 2 },
+          "flags": { "cesio_ally": true, "cesio_contained": true }
+        },
+        {
+          "label": "Exigir que conte por que foi afastado do banco",
+          "next": "postura",
+          "effects": { "controle_cesio": 15, "lealdade": 1 },
+          "flags": { "cesio_questioned": true, "cesio_contained": true }
+        },
+        {
+          "label": "Ouvir Silício antes de tomar uma decisão",
+          "next": "postura",
+          "effects": { "controle_cesio": -5, "lealdade": 1 },
+          "flags": { "silicio_prioridade": true }
+        }
+      ]
+    },
+    "postura": {
+      "speaker": "SILÍCIO",
+      "title": "As regras da equipa",
+      "text": "Silício fechou o arquivo. “Ainda não temos todas as respostas. Mas podemos decidir como vamos tratar uns aos outros quando a pressão chegar.”\n\nA escolha não definia procedimentos nem garantia resultados. Definia apenas o tom do grupo — e o tipo de consequências que cada pessoa estaria disposta a enfrentar.",
+      "choices": [
+        {
+          "label": "Discrição: poucas promessas e cabeça fria",
+          "next": "act1_end",
+          "effects": { "calor": -5 },
+          "flags": { "postura_discreta": true }
+        },
+        {
+          "label": "Transparência: tornar a fraude parte da conversa pública",
+          "next": "act1_end",
+          "effects": { "calor": 10, "confianca_brandt": 10 },
+          "flags": { "postura_publica": true }
+        },
+        {
+          "label": "Flexibilidade: aceitar que o plano pode mudar",
+          "next": "act1_end",
+          "effects": { "lealdade": 2, "calor": 3 },
+          "flags": { "postura_flexivel": true }
+        }
+      ]
+    },
+    "act1_end": {
+      "speaker": "NARRADOR",
+      "title": "O primeiro pacto",
+      "text": "Na parede, o símbolo Au brilhava sob a luz fraca. O plano ainda não tinha um caminho definido. Tinha apenas limites: ninguém seria tratado como peça descartável, e cada pessoa teria de responder pelas próprias escolhas.\n\nRádio encerrou a chamada. Césio permaneceu à mesa, a sorrir como quem sabia mais do que dizia. Silício guardou o arquivo.\n\nO primeiro pacto estava feito. O resto começaria depois.",
+      "is_ending": true
+    }
+  }
+}

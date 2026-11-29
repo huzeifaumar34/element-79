@@ -1,22 +1,35 @@
 # Element 79
 
-Jogo narrativo de decisões para Android. Você lidera uma equipe no maior roubo da história e cada escolha muda o desfecho entre 7 finais.
+Jogo narrativo de decisões para Android, desenvolvido com Godot 4.3 e GDScript.
 
-- Design completo: [docs/DESIGN.md](docs/DESIGN.md)
-- Decisões posteriores: [docs/DECISIONS.md](docs/DECISIONS.md)
+## Estado atual
 
-## Stack
+**Primeiro protótipo jogável — Ato I.** Já existe menu inicial, escolha de codinome, quatro cenas de decisão, estado narrativo oculto e salvamento automático local.
 
-Godot 4.3 (2D, GDScript), retrato 1080x1920, build do APK com GitHub Actions.
+## Funcionalidades implementadas
 
-## Como obter o APK
+- Interface em retrato (1080 × 1920), com identidade visual preta e dourada.
+- Escolha do codinome do protagonista.
+- História carregada de JSON, separada da lógica da interface.
+- Decisões que alteram lealdade, calor, violência, saque e relações.
+- Flags narrativas para registar escolhas importantes.
+- Salvamento e continuação em armazenamento privado do aplicativo.
+- Estrutura inicial para resolver e desbloquear os sete finais.
 
-1. Abra a aba **Actions** do repositório e entre na execução mais recente de **Build APK**.
-2. Baixe o artefato `Element79-apk` e extraia `Element79.apk`.
-3. Instale no telemóvel (é preciso permitir a instalação de fontes desconhecidas).
+## Executar no Godot
 
-Ao criar uma tag `v*` (por exemplo `v0.1.0`), o APK também é publicado como Release.
+1. Instale o Godot 4.3.
+2. Abra este repositório como projeto Godot.
+3. Execute a cena principal (F6/F5 ou o botão Play).
 
-## Estado
+O progresso é guardado localmente em user://element79_save.json.
 
-Fase 0: projeto mínimo e pipeline de build. Roadmap completo em `docs/DESIGN.md`, secção 11.
+## Gerar o APK
+
+O preset Android está em export_presets.cfg. O GitHub Actions também gera o artefato Element79-apk em cada push para main e publica uma Release quando é criada uma tag v*.
+
+## Próximas etapas
+
+- Ato II: recrutamento e aprofundamento dos personagens.
+- Expandir o sistema de condições e implementar os sete finais.
+- Adicionar arte, áudio, acessibilidade e testes de todos os caminhos.

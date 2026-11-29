@@ -1,0 +1,12 @@
+{
+  "priority": ["the_setup", "sacrifice", "agreement", "betrayal", "captured", "kingpin", "perfect_heist"],
+  "endings": [
+    { "id": "perfect_heist", "name": "Golpe perfeito", "description": "A equipa mantém-se unida e as consequências permanecem limitadas." },
+    { "id": "kingpin", "name": "Rei do crime", "description": "A ambição vence a prudência e muda o destino da equipa." },
+    { "id": "betrayal", "name": "Traição", "description": "A confiança quebra-se no pior momento." },
+    { "id": "captured", "name": "Preso", "description": "As escolhas acumulam consequências que já não podem ser evitadas." },
+    { "id": "sacrifice", "name": "Sacrifício", "description": "Alguém decide ficar para que os outros possam seguir." },
+    { "id": "agreement", "name": "Acordo", "description": "Uma negociação muda o rumo da história." },
+    { "id": "the_setup", "name": "A armação", "description": "A verdade sobre quem controlava o plano vem à tona." }
+  ]
+}
