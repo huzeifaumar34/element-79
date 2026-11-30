@@ -10,16 +10,25 @@
         {
           "label": "Ouvir a proposta até ao fim",
           "next": "motive",
-          "effects": { "lealdade": 2 },
-          "flags": { "ouviu_radio": true }
+          "effects": {
+            "lealdade": 2
+          },
+          "flags": {
+            "ouviu_radio": true
+          }
         },
         {
           "label": "Perguntar quem colocou o arquivo na mesa",
           "next": "motive",
-          "effects": { "calor": 1 },
-          "flags": { "questionou_radio": true }
+          "effects": {
+            "calor": 1
+          },
+          "flags": {
+            "questionou_radio": true
+          }
         }
-      ]
+      ],
+      "image": "res://assets/art/scenes/opening.png"
     },
     "motive": {
       "speaker": "RÁDIO",
@@ -29,22 +38,36 @@
         {
           "label": "Expor a fraude, mesmo que isso custe o plano",
           "next": "cesio",
-          "effects": { "lealdade": 2, "confianca_brandt": 5 },
-          "flags": { "motivo_verdade": true }
+          "effects": {
+            "lealdade": 2,
+            "confianca_brandt": 5
+          },
+          "flags": {
+            "motivo_verdade": true
+          }
         },
         {
           "label": "Garantir que ninguém da equipa seja descartado",
           "next": "cesio",
-          "effects": { "lealdade": 5 },
-          "flags": { "motivo_equipa": true }
+          "effects": {
+            "lealdade": 5
+          },
+          "flags": {
+            "motivo_equipa": true
+          }
         },
         {
           "label": "Adiar a decisão até ouvir todos",
           "next": "cesio",
-          "effects": { "lealdade": 1 },
-          "flags": { "motivo_cautela": true }
+          "effects": {
+            "lealdade": 1
+          },
+          "flags": {
+            "motivo_cautela": true
+          }
         }
-      ]
+      ],
+      "image": "res://assets/art/scenes/motive.png"
     },
     "cesio": {
       "speaker": "CÉSIO",
@@ -54,22 +77,40 @@
         {
           "label": "Recebê-lo como aliado, com limites claros",
           "next": "postura",
-          "effects": { "controle_cesio": 10, "lealdade": 2 },
-          "flags": { "cesio_ally": true, "cesio_contained": true }
+          "effects": {
+            "controle_cesio": 10,
+            "lealdade": 2
+          },
+          "flags": {
+            "cesio_ally": true,
+            "cesio_contained": true
+          }
         },
         {
           "label": "Exigir que conte por que foi afastado do banco",
           "next": "postura",
-          "effects": { "controle_cesio": 15, "lealdade": 1 },
-          "flags": { "cesio_questioned": true, "cesio_contained": true }
+          "effects": {
+            "controle_cesio": 15,
+            "lealdade": 1
+          },
+          "flags": {
+            "cesio_questioned": true,
+            "cesio_contained": true
+          }
         },
         {
           "label": "Ouvir Silício antes de tomar uma decisão",
           "next": "postura",
-          "effects": { "controle_cesio": -5, "lealdade": 1 },
-          "flags": { "silicio_prioridade": true }
+          "effects": {
+            "controle_cesio": -5,
+            "lealdade": 1
+          },
+          "flags": {
+            "silicio_prioridade": true
+          }
         }
-      ]
+      ],
+      "image": "res://assets/art/scenes/cesio.png"
     },
     "postura": {
       "speaker": "SILÍCIO",
@@ -79,28 +120,44 @@
         {
           "label": "Discrição: poucas promessas e cabeça fria",
           "next": "act1_end",
-          "effects": { "calor": -5 },
-          "flags": { "postura_discreta": true }
+          "effects": {
+            "calor": -5
+          },
+          "flags": {
+            "postura_discreta": true
+          }
         },
         {
           "label": "Transparência: tornar a fraude parte da conversa pública",
           "next": "act1_end",
-          "effects": { "calor": 10, "confianca_brandt": 10 },
-          "flags": { "postura_publica": true }
+          "effects": {
+            "calor": 10,
+            "confianca_brandt": 10
+          },
+          "flags": {
+            "postura_publica": true
+          }
         },
         {
           "label": "Flexibilidade: aceitar que o plano pode mudar",
           "next": "act1_end",
-          "effects": { "lealdade": 2, "calor": 3 },
-          "flags": { "postura_flexivel": true }
+          "effects": {
+            "lealdade": 2,
+            "calor": 3
+          },
+          "flags": {
+            "postura_flexivel": true
+          }
         }
-      ]
+      ],
+      "image": "res://assets/art/scenes/postura.png"
     },
     "act1_end": {
       "speaker": "NARRADOR",
       "title": "O primeiro pacto",
       "text": "Na parede, o símbolo Au brilhava sob a luz fraca. O plano ainda não tinha um caminho definido. Tinha apenas limites: ninguém seria tratado como peça descartável, e cada pessoa teria de responder pelas próprias escolhas.\n\nRádio encerrou a chamada. Césio permaneceu à mesa, a sorrir como quem sabia mais do que dizia. Silício guardou o arquivo.\n\nO primeiro pacto estava feito. O resto começaria depois.",
-      "is_ending": true
+      "is_ending": true,
+      "image": "res://assets/art/scenes/act1_end.png"
     }
   }
 }

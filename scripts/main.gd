@@ -7,10 +7,13 @@ const PANEL := Color("#171512")
 const WHITE := Color("#f0eadb")
 const MUTED := Color("#9a927f")
 const ALERT_RED := Color("#b3261e")
-const CODE_NAMES: Array[String] = [
-    "Neônio", "Argônio", "Xenônio", "Irídio",
-    "Platina", "Níquel", "Cobalto", "Titânio"
-]
+const ELEMENTS_PATH := "res://data/elements.json"
+const CELL_SIZE := Vector2(52, 60)
+
+var _elements: Array = []
+var _selected_element: Dictionary = {}
+var _detail_label: Label
+var _confirm_button: Button
 
 
 func _ready() -> void:
@@ -113,25 +116,106 @@ func _show_menu() -> void:
     page.add_child(_make_label("CAPÍTULO 1  •  VALMORA", 18, MUTED, true))
 
 
+func _load_elements() -> void:
+    if not _elements.is_empty():
+        return
+    var file := FileAccess.open(ELEMENTS_PATH, FileAccess.READ)
+    if file == null:
+        push_error("Tabela periodica nao encontrada: " + ELEMENTS_PATH)
+        return
+    var parsed: Variant = JSON.parse_string(file.get_as_text())
+    file.close()
+    if typeof(parsed) == TYPE_DICTIONARY and parsed.has("elements"):
+        _elements = parsed["elements"]
+
+
+func _make_element_button(element: Dictionary) -> Button:
+    var locked: bool = bool(element.get("locked", false))
+    var button := Button.new()
+    button.text = str(element.get("symbol", "?"))
+    button.custom_minimum_size = CELL_SIZE
+    button.add_theme_font_size_override("font_size", 20)
+    button.add_theme_color_override("font_color", MUTED if locked else GOLD)
+    button.add_theme_color_override("font_hover_color", WHITE)
+    button.add_theme_color_override("font_pressed_color", BLACK)
+
+    var normal := StyleBoxFlat.new()
+    normal.bg_color = BLACK if locked else PANEL
+    normal.border_color = MUTED if locked else GOLD
+    normal.set_border_width_all(1)
+    normal.set_corner_radius_all(6)
+
+    var pressed := StyleBoxFlat.new()
+    pressed.bg_color = GOLD
+    pressed.border_color = GOLD
+    pressed.set_border_width_all(1)
+    pressed.set_corner_radius_all(6)
+
+    button.add_theme_stylebox_override("normal", normal)
+    button.add_theme_stylebox_override("hover", normal)
+    button.add_theme_stylebox_override("pressed", pressed)
+    button.add_theme_stylebox_override("focus", pressed)
+    button.pressed.connect(Callable(self, "_on_element_selected").bind(element))
+    return button
+
+
 func _show_codename_selection() -> void:
+    _load_elements()
+    _selected_element = {}
+
     var page := _build_page()
     page.alignment = BoxContainer.ALIGNMENT_CENTER
-    page.add_child(_make_label("ESCOLHA A SUA IDENTIDADE", 36, GOLD, true))
-    page.add_child(_make_label("O nome da equipa será escolhido por si. Os codinomes dos restantes membros permanecem reservados.", 22, WHITE, true))
+    page.add_child(_make_label("ESCOLHA O SEU ELEMENTO", 36, GOLD, true))
+    page.add_child(_make_label("O elemento que escolher será o seu nome de código. Os elementos da equipa estão reservados.", 22, WHITE, true))
 
     var grid := GridContainer.new()
-    grid.columns = 2
-    grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    grid.add_theme_constant_override("h_separation", 14)
-    grid.add_theme_constant_override("v_separation", 14)
+    grid.columns = 18
+    grid.add_theme_constant_override("h_separation", 2)
+    grid.add_theme_constant_override("v_separation", 2)
+    grid.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
     page.add_child(grid)
 
-    for code_name in CODE_NAMES:
-        var button := _make_button(code_name.to_upper(), Callable(self, "_start_new_game").bind(code_name))
-        button.custom_minimum_size = Vector2(0, 86)
-        grid.add_child(button)
+    var cells: Dictionary = {}
+    for element_variant in _elements:
+        var element: Dictionary = element_variant
+        cells[Vector2i(int(element["col"]), int(element["row"]))] = element
 
+    for row in range(1, 11):
+        for col in range(1, 19):
+            var key := Vector2i(col, row)
+            if cells.has(key):
+                grid.add_child(_make_element_button(cells[key]))
+            else:
+                var spacer := Control.new()
+                spacer.custom_minimum_size = CELL_SIZE if row != 8 else Vector2(CELL_SIZE.x, 18)
+                grid.add_child(spacer)
+
+    _detail_label = _make_label("Toque num elemento.", 28, WHITE, true)
+    page.add_child(_detail_label)
+
+    _confirm_button = _make_button("ASSUMIR ESTE CODINOME", Callable(self, "_confirm_element"), true)
+    _confirm_button.disabled = true
+    page.add_child(_confirm_button)
     page.add_child(_make_button("VOLTAR", Callable(self, "_show_menu")))
+
+
+func _on_element_selected(element: Dictionary) -> void:
+    var number: int = int(element.get("number", 0))
+    var header := "%d  ·  %s  ·  %s" % [number, str(element.get("symbol", "")), str(element.get("name", ""))]
+    if bool(element.get("locked", false)):
+        _selected_element = {}
+        _detail_label.text = header + "\nReservado para a equipa."
+        _confirm_button.disabled = true
+    else:
+        _selected_element = element
+        _detail_label.text = header
+        _confirm_button.disabled = false
+
+
+func _confirm_element() -> void:
+    if _selected_element.is_empty():
+        return
+    _start_new_game(str(_selected_element.get("name", "Carbono")))
 
 
 func _start_new_game(code_name: String) -> void:
@@ -146,6 +230,16 @@ func _continue_game() -> void:
 func _render_story(scene_data: Dictionary) -> void:
     var page := _build_page()
     page.add_child(_make_label("ELEMENT 79  /  ATO I", 18, GOLD))
+
+    var image_path := str(scene_data.get("image", ""))
+    if not image_path.is_empty() and ResourceLoader.exists(image_path):
+        var picture := TextureRect.new()
+        picture.texture = load(image_path)
+        picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+        picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+        picture.custom_minimum_size = Vector2(0, 540)
+        picture.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        page.add_child(picture)
     page.add_child(_make_label(str(scene_data.get("title", "Valmora")), 46, WHITE))
     page.add_child(_make_label(str(scene_data.get("speaker", "NARRADOR")), 17, ALERT_RED))
 

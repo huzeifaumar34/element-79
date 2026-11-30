@@ -1,0 +1,836 @@
+{
+ "locked_note": "Os elementos da equipa ficam reservados e não podem ser escolhidos pelo jogador.",
+ "elements": [
+  {
+   "number": 1,
+   "symbol": "H",
+   "name": "Hidrogênio",
+   "row": 1,
+   "col": 1
+  },
+  {
+   "number": 2,
+   "symbol": "He",
+   "name": "Hélio",
+   "row": 1,
+   "col": 18,
+   "locked": true
+  },
+  {
+   "number": 3,
+   "symbol": "Li",
+   "name": "Lítio",
+   "row": 2,
+   "col": 1
+  },
+  {
+   "number": 4,
+   "symbol": "Be",
+   "name": "Berílio",
+   "row": 2,
+   "col": 2
+  },
+  {
+   "number": 5,
+   "symbol": "B",
+   "name": "Boro",
+   "row": 2,
+   "col": 13
+  },
+  {
+   "number": 6,
+   "symbol": "C",
+   "name": "Carbono",
+   "row": 2,
+   "col": 14
+  },
+  {
+   "number": 7,
+   "symbol": "N",
+   "name": "Nitrogênio",
+   "row": 2,
+   "col": 15
+  },
+  {
+   "number": 8,
+   "symbol": "O",
+   "name": "Oxigênio",
+   "row": 2,
+   "col": 16
+  },
+  {
+   "number": 9,
+   "symbol": "F",
+   "name": "Flúor",
+   "row": 2,
+   "col": 17
+  },
+  {
+   "number": 10,
+   "symbol": "Ne",
+   "name": "Neônio",
+   "row": 2,
+   "col": 18
+  },
+  {
+   "number": 11,
+   "symbol": "Na",
+   "name": "Sódio",
+   "row": 3,
+   "col": 1
+  },
+  {
+   "number": 12,
+   "symbol": "Mg",
+   "name": "Magnésio",
+   "row": 3,
+   "col": 2
+  },
+  {
+   "number": 13,
+   "symbol": "Al",
+   "name": "Alumínio",
+   "row": 3,
+   "col": 13
+  },
+  {
+   "number": 14,
+   "symbol": "Si",
+   "name": "Silício",
+   "row": 3,
+   "col": 14,
+   "locked": true
+  },
+  {
+   "number": 15,
+   "symbol": "P",
+   "name": "Fósforo",
+   "row": 3,
+   "col": 15
+  },
+  {
+   "number": 16,
+   "symbol": "S",
+   "name": "Enxofre",
+   "row": 3,
+   "col": 16
+  },
+  {
+   "number": 17,
+   "symbol": "Cl",
+   "name": "Cloro",
+   "row": 3,
+   "col": 17
+  },
+  {
+   "number": 18,
+   "symbol": "Ar",
+   "name": "Argônio",
+   "row": 3,
+   "col": 18
+  },
+  {
+   "number": 19,
+   "symbol": "K",
+   "name": "Potássio",
+   "row": 4,
+   "col": 1
+  },
+  {
+   "number": 20,
+   "symbol": "Ca",
+   "name": "Cálcio",
+   "row": 4,
+   "col": 2
+  },
+  {
+   "number": 21,
+   "symbol": "Sc",
+   "name": "Escândio",
+   "row": 4,
+   "col": 3
+  },
+  {
+   "number": 22,
+   "symbol": "Ti",
+   "name": "Titânio",
+   "row": 4,
+   "col": 4
+  },
+  {
+   "number": 23,
+   "symbol": "V",
+   "name": "Vanádio",
+   "row": 4,
+   "col": 5
+  },
+  {
+   "number": 24,
+   "symbol": "Cr",
+   "name": "Cromo",
+   "row": 4,
+   "col": 6
+  },
+  {
+   "number": 25,
+   "symbol": "Mn",
+   "name": "Manganês",
+   "row": 4,
+   "col": 7
+  },
+  {
+   "number": 26,
+   "symbol": "Fe",
+   "name": "Ferro",
+   "row": 4,
+   "col": 8,
+   "locked": true
+  },
+  {
+   "number": 27,
+   "symbol": "Co",
+   "name": "Cobalto",
+   "row": 4,
+   "col": 9
+  },
+  {
+   "number": 28,
+   "symbol": "Ni",
+   "name": "Níquel",
+   "row": 4,
+   "col": 10
+  },
+  {
+   "number": 29,
+   "symbol": "Cu",
+   "name": "Cobre",
+   "row": 4,
+   "col": 11
+  },
+  {
+   "number": 30,
+   "symbol": "Zn",
+   "name": "Zinco",
+   "row": 4,
+   "col": 12
+  },
+  {
+   "number": 31,
+   "symbol": "Ga",
+   "name": "Gálio",
+   "row": 4,
+   "col": 13
+  },
+  {
+   "number": 32,
+   "symbol": "Ge",
+   "name": "Germânio",
+   "row": 4,
+   "col": 14
+  },
+  {
+   "number": 33,
+   "symbol": "As",
+   "name": "Arsênio",
+   "row": 4,
+   "col": 15
+  },
+  {
+   "number": 34,
+   "symbol": "Se",
+   "name": "Selênio",
+   "row": 4,
+   "col": 16
+  },
+  {
+   "number": 35,
+   "symbol": "Br",
+   "name": "Bromo",
+   "row": 4,
+   "col": 17
+  },
+  {
+   "number": 36,
+   "symbol": "Kr",
+   "name": "Criptônio",
+   "row": 4,
+   "col": 18
+  },
+  {
+   "number": 37,
+   "symbol": "Rb",
+   "name": "Rubídio",
+   "row": 5,
+   "col": 1
+  },
+  {
+   "number": 38,
+   "symbol": "Sr",
+   "name": "Estrôncio",
+   "row": 5,
+   "col": 2
+  },
+  {
+   "number": 39,
+   "symbol": "Y",
+   "name": "Ítrio",
+   "row": 5,
+   "col": 3
+  },
+  {
+   "number": 40,
+   "symbol": "Zr",
+   "name": "Zircônio",
+   "row": 5,
+   "col": 4
+  },
+  {
+   "number": 41,
+   "symbol": "Nb",
+   "name": "Nióbio",
+   "row": 5,
+   "col": 5
+  },
+  {
+   "number": 42,
+   "symbol": "Mo",
+   "name": "Molibdênio",
+   "row": 5,
+   "col": 6
+  },
+  {
+   "number": 43,
+   "symbol": "Tc",
+   "name": "Tecnécio",
+   "row": 5,
+   "col": 7
+  },
+  {
+   "number": 44,
+   "symbol": "Ru",
+   "name": "Rutênio",
+   "row": 5,
+   "col": 8
+  },
+  {
+   "number": 45,
+   "symbol": "Rh",
+   "name": "Ródio",
+   "row": 5,
+   "col": 9
+  },
+  {
+   "number": 46,
+   "symbol": "Pd",
+   "name": "Paládio",
+   "row": 5,
+   "col": 10
+  },
+  {
+   "number": 47,
+   "symbol": "Ag",
+   "name": "Prata",
+   "row": 5,
+   "col": 11
+  },
+  {
+   "number": 48,
+   "symbol": "Cd",
+   "name": "Cádmio",
+   "row": 5,
+   "col": 12
+  },
+  {
+   "number": 49,
+   "symbol": "In",
+   "name": "Índio",
+   "row": 5,
+   "col": 13
+  },
+  {
+   "number": 50,
+   "symbol": "Sn",
+   "name": "Estanho",
+   "row": 5,
+   "col": 14
+  },
+  {
+   "number": 51,
+   "symbol": "Sb",
+   "name": "Antimônio",
+   "row": 5,
+   "col": 15
+  },
+  {
+   "number": 52,
+   "symbol": "Te",
+   "name": "Telúrio",
+   "row": 5,
+   "col": 16
+  },
+  {
+   "number": 53,
+   "symbol": "I",
+   "name": "Iodo",
+   "row": 5,
+   "col": 17
+  },
+  {
+   "number": 54,
+   "symbol": "Xe",
+   "name": "Xenônio",
+   "row": 5,
+   "col": 18
+  },
+  {
+   "number": 55,
+   "symbol": "Cs",
+   "name": "Césio",
+   "row": 6,
+   "col": 1,
+   "locked": true
+  },
+  {
+   "number": 56,
+   "symbol": "Ba",
+   "name": "Bário",
+   "row": 6,
+   "col": 2
+  },
+  {
+   "number": 57,
+   "symbol": "La",
+   "name": "Lantânio",
+   "row": 9,
+   "col": 3
+  },
+  {
+   "number": 58,
+   "symbol": "Ce",
+   "name": "Cério",
+   "row": 9,
+   "col": 4
+  },
+  {
+   "number": 59,
+   "symbol": "Pr",
+   "name": "Praseodímio",
+   "row": 9,
+   "col": 5
+  },
+  {
+   "number": 60,
+   "symbol": "Nd",
+   "name": "Neodímio",
+   "row": 9,
+   "col": 6
+  },
+  {
+   "number": 61,
+   "symbol": "Pm",
+   "name": "Promécio",
+   "row": 9,
+   "col": 7
+  },
+  {
+   "number": 62,
+   "symbol": "Sm",
+   "name": "Samário",
+   "row": 9,
+   "col": 8
+  },
+  {
+   "number": 63,
+   "symbol": "Eu",
+   "name": "Európio",
+   "row": 9,
+   "col": 9
+  },
+  {
+   "number": 64,
+   "symbol": "Gd",
+   "name": "Gadolínio",
+   "row": 9,
+   "col": 10
+  },
+  {
+   "number": 65,
+   "symbol": "Tb",
+   "name": "Térbio",
+   "row": 9,
+   "col": 11
+  },
+  {
+   "number": 66,
+   "symbol": "Dy",
+   "name": "Disprósio",
+   "row": 9,
+   "col": 12
+  },
+  {
+   "number": 67,
+   "symbol": "Ho",
+   "name": "Hólmio",
+   "row": 9,
+   "col": 13
+  },
+  {
+   "number": 68,
+   "symbol": "Er",
+   "name": "Érbio",
+   "row": 9,
+   "col": 14
+  },
+  {
+   "number": 69,
+   "symbol": "Tm",
+   "name": "Túlio",
+   "row": 9,
+   "col": 15
+  },
+  {
+   "number": 70,
+   "symbol": "Yb",
+   "name": "Itérbio",
+   "row": 9,
+   "col": 16
+  },
+  {
+   "number": 71,
+   "symbol": "Lu",
+   "name": "Lutécio",
+   "row": 9,
+   "col": 17
+  },
+  {
+   "number": 72,
+   "symbol": "Hf",
+   "name": "Háfnio",
+   "row": 6,
+   "col": 4
+  },
+  {
+   "number": 73,
+   "symbol": "Ta",
+   "name": "Tântalo",
+   "row": 6,
+   "col": 5
+  },
+  {
+   "number": 74,
+   "symbol": "W",
+   "name": "Tungstênio",
+   "row": 6,
+   "col": 6
+  },
+  {
+   "number": 75,
+   "symbol": "Re",
+   "name": "Rênio",
+   "row": 6,
+   "col": 7
+  },
+  {
+   "number": 76,
+   "symbol": "Os",
+   "name": "Ósmio",
+   "row": 6,
+   "col": 8
+  },
+  {
+   "number": 77,
+   "symbol": "Ir",
+   "name": "Irídio",
+   "row": 6,
+   "col": 9
+  },
+  {
+   "number": 78,
+   "symbol": "Pt",
+   "name": "Platina",
+   "row": 6,
+   "col": 10
+  },
+  {
+   "number": 79,
+   "symbol": "Au",
+   "name": "Ouro",
+   "row": 6,
+   "col": 11
+  },
+  {
+   "number": 80,
+   "symbol": "Hg",
+   "name": "Mercúrio",
+   "row": 6,
+   "col": 12
+  },
+  {
+   "number": 81,
+   "symbol": "Tl",
+   "name": "Tálio",
+   "row": 6,
+   "col": 13
+  },
+  {
+   "number": 82,
+   "symbol": "Pb",
+   "name": "Chumbo",
+   "row": 6,
+   "col": 14
+  },
+  {
+   "number": 83,
+   "symbol": "Bi",
+   "name": "Bismuto",
+   "row": 6,
+   "col": 15
+  },
+  {
+   "number": 84,
+   "symbol": "Po",
+   "name": "Polônio",
+   "row": 6,
+   "col": 16
+  },
+  {
+   "number": 85,
+   "symbol": "At",
+   "name": "Astato",
+   "row": 6,
+   "col": 17
+  },
+  {
+   "number": 86,
+   "symbol": "Rn",
+   "name": "Radônio",
+   "row": 6,
+   "col": 18
+  },
+  {
+   "number": 87,
+   "symbol": "Fr",
+   "name": "Frâncio",
+   "row": 7,
+   "col": 1
+  },
+  {
+   "number": 88,
+   "symbol": "Ra",
+   "name": "Rádio",
+   "row": 7,
+   "col": 2,
+   "locked": true
+  },
+  {
+   "number": 89,
+   "symbol": "Ac",
+   "name": "Actínio",
+   "row": 10,
+   "col": 3
+  },
+  {
+   "number": 90,
+   "symbol": "Th",
+   "name": "Tório",
+   "row": 10,
+   "col": 4
+  },
+  {
+   "number": 91,
+   "symbol": "Pa",
+   "name": "Protactínio",
+   "row": 10,
+   "col": 5
+  },
+  {
+   "number": 92,
+   "symbol": "U",
+   "name": "Urânio",
+   "row": 10,
+   "col": 6
+  },
+  {
+   "number": 93,
+   "symbol": "Np",
+   "name": "Netúnio",
+   "row": 10,
+   "col": 7
+  },
+  {
+   "number": 94,
+   "symbol": "Pu",
+   "name": "Plutônio",
+   "row": 10,
+   "col": 8
+  },
+  {
+   "number": 95,
+   "symbol": "Am",
+   "name": "Amerício",
+   "row": 10,
+   "col": 9
+  },
+  {
+   "number": 96,
+   "symbol": "Cm",
+   "name": "Cúrio",
+   "row": 10,
+   "col": 10
+  },
+  {
+   "number": 97,
+   "symbol": "Bk",
+   "name": "Berquélio",
+   "row": 10,
+   "col": 11
+  },
+  {
+   "number": 98,
+   "symbol": "Cf",
+   "name": "Califórnio",
+   "row": 10,
+   "col": 12
+  },
+  {
+   "number": 99,
+   "symbol": "Es",
+   "name": "Einstênio",
+   "row": 10,
+   "col": 13
+  },
+  {
+   "number": 100,
+   "symbol": "Fm",
+   "name": "Férmio",
+   "row": 10,
+   "col": 14
+  },
+  {
+   "number": 101,
+   "symbol": "Md",
+   "name": "Mendelévio",
+   "row": 10,
+   "col": 15
+  },
+  {
+   "number": 102,
+   "symbol": "No",
+   "name": "Nobélio",
+   "row": 10,
+   "col": 16
+  },
+  {
+   "number": 103,
+   "symbol": "Lr",
+   "name": "Laurêncio",
+   "row": 10,
+   "col": 17
+  },
+  {
+   "number": 104,
+   "symbol": "Rf",
+   "name": "Rutherfórdio",
+   "row": 7,
+   "col": 4
+  },
+  {
+   "number": 105,
+   "symbol": "Db",
+   "name": "Dúbnio",
+   "row": 7,
+   "col": 5
+  },
+  {
+   "number": 106,
+   "symbol": "Sg",
+   "name": "Seabórgio",
+   "row": 7,
+   "col": 6
+  },
+  {
+   "number": 107,
+   "symbol": "Bh",
+   "name": "Bóhrio",
+   "row": 7,
+   "col": 7
+  },
+  {
+   "number": 108,
+   "symbol": "Hs",
+   "name": "Hássio",
+   "row": 7,
+   "col": 8
+  },
+  {
+   "number": 109,
+   "symbol": "Mt",
+   "name": "Meitnério",
+   "row": 7,
+   "col": 9
+  },
+  {
+   "number": 110,
+   "symbol": "Ds",
+   "name": "Darmstácio",
+   "row": 7,
+   "col": 10
+  },
+  {
+   "number": 111,
+   "symbol": "Rg",
+   "name": "Roentgênio",
+   "row": 7,
+   "col": 11
+  },
+  {
+   "number": 112,
+   "symbol": "Cn",
+   "name": "Copernício",
+   "row": 7,
+   "col": 12
+  },
+  {
+   "number": 113,
+   "symbol": "Nh",
+   "name": "Nihônio",
+   "row": 7,
+   "col": 13
+  },
+  {
+   "number": 114,
+   "symbol": "Fl",
+   "name": "Fleróvio",
+   "row": 7,
+   "col": 14
+  },
+  {
+   "number": 115,
+   "symbol": "Mc",
+   "name": "Moscóvio",
+   "row": 7,
+   "col": 15
+  },
+  {
+   "number": 116,
+   "symbol": "Lv",
+   "name": "Livermório",
+   "row": 7,
+   "col": 16
+  },
+  {
+   "number": 117,
+   "symbol": "Ts",
+   "name": "Tenesso",
+   "row": 7,
+   "col": 17
+  },
+  {
+   "number": 118,
+   "symbol": "Og",
+   "name": "Oganessônio",
+   "row": 7,
+   "col": 18
+  }
+ ]
+}

@@ -52,7 +52,9 @@ jobs:
           godot --headless --editor --path . --quit
 
       - name: Validate story data
-        run: python3 tests/validate_story.py
+        run: |
+          python3 tests/validate_story.py
+          python3 tests/validate_elements.py
 
       - name: Configure Godot editor settings
         run: |
